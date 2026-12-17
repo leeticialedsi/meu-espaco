@@ -1975,7 +1975,7 @@ function drawMind(){
   const mood=MOODS.findIndex((_,i)=>days.has(today+'_mood'+i));
   $('mdMoods').innerHTML=MOODS.map((m,i)=>`<button data-mood="${i}" aria-pressed="${i===mood}">${m}</button>`).join('');
   const v=parse(journal[today+'-mind']?.json);
-  if(!v)$('mdSession').innerHTML=`<p class="note">${!sample?'A sessão precisa do Claude liberado nesta página.':mindBusy?'Preparando a sua sessão…':'Carregando…'}</p>`;
+  if(!v)$('mdSession').innerHTML=`<p class="note">${!sample?'No app esta parte não usa IA. Para a sessão do dia, abre o <a href="https://claude.ai/artifact/AFLFfELk3UTuPdLA8SzZjV" target="_blank" rel="noopener">Meu espaço no Claude</a>.':mindBusy?'Preparando a sua sessão…':'Carregando…'}</p>`;
   else{const note=items.find(i=>i.section==='mindlog'&&i.due===today);
     $('mdSession').innerHTML=`${v.frase?`<p class="quote">“${esc(v.frase)}”</p>`:''}<div class="sess">
 <div class="box"><span class="k">Para ler</span><h3>${esc(v.leitura?.titulo||'')}</h3><p>${esc(v.leitura?.texto||'')}</p></div>
@@ -2028,7 +2028,7 @@ $('thForm').addEventListener('submit',e=>{e.preventDefault();const text=$('thTex
 $('thList').addEventListener('click',e=>{if(!e.target.dataset.reframe)return;const it=items.find(x=>x.id===e.target.closest('[data-tid]').dataset.tid);if(it)reframe(it)});
 $('chatForm').addEventListener('submit',async e=>{
   e.preventDefault();const t=$('chatText').value.trim();if(!t||chatBusy)return;
-  if(!sample){$('chatLog').innerHTML='<p class="sub">A conversa precisa do Claude liberado nesta página.</p>';return}
+  if(!sample){$('chatLog').innerHTML='<p class="sub">A conversa com IA fica no <a href="https://claude.ai/artifact/AFLFfELk3UTuPdLA8SzZjV" target="_blank" rel="noopener">Meu espaço no Claude</a>. Aqui o resto funciona sem custos.</p>';return}
   const c=parse(journal[today+'-chat']?.json)||[];c.push({r:'u',t});$('chatText').value='';
   const save=()=>{const doc={date:today,json:JSON.stringify(c.slice(-40)),at:Date.now()};journal[today+'-chat']=doc;db?.doc('journal/'+today+'-chat').set(doc).catch(()=>{})};
   save();chatBusy=true;drawMind();
@@ -2064,7 +2064,7 @@ function drawMail(){
   let h='';
   if(tab==='need'){
     const need=all.filter(m=>['reply','act','suspicious'].includes(cls[m.id]?.c));
-    if(!sample)h=`<p class="note">Sorting needs Claude access for this page. Everything is under Just arrived.</p>`;
+    if(!sample)h=`<p class="note">Sorting by AI happens in <a href="https://claude.ai/artifact/AFLFfELk3UTuPdLA8SzZjV" target="_blank" rel="noopener">Meu espaço no Claude</a>.</p>`;
     else if(classifying&&!need.length)h=`<p class="note">Reading your recent mail…</p>`;
     else h=need.length?need.sort((a,b)=>(cls[a.id].c==='suspicious')-(cls[b.id].c==='suspicious')).map(m=>mailRow(m,true)).join(''):`<p class="note">Nothing in the last few days needs a reply.</p>`;
   }else{

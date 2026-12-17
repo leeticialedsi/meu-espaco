@@ -10,7 +10,10 @@ Funciona num Cloudflare Worker (gratuito) com um Durable Object que guarda os da
 2. Quando terminar, o Cloudflare mostra o endereço do app, algo como `https://meu-espaco.<o-teu-nome>.workers.dev`.
 3. Abre o endereço e cria a tua senha. É ela que vais usar em todos os aparelhos.
 
-## Ligar a IA (sessões, conversa, ideias, notícias)
+## IA (opcional, paga à parte)
+
+O app funciona sem isto e sem custos. As partes com IA (sessão da Confiança, conversa, notícias, ideias) continuam no Meu espaço dentro do Claude. Só se um dia quiseres a IA aqui também:
+
 
 1. Em console.anthropic.com cria uma chave (API key).
 2. No Cloudflare: o teu Worker `meu-espaco` → **Settings** → **Variables and Secrets** → **Add** → tipo **Secret**, nome `ANTHROPIC_API_KEY`, valor: a tua chave → **Deploy**.
